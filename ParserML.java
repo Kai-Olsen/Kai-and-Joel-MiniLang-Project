@@ -367,7 +367,7 @@ public class ParserML {
         if (MatchToken("MINUS")) { // -
             Object operand = ParseUnary();
             Object result = -toNumber(operand);
-            traceMode("EVAL", "\t-" + formatValue(operand) + " = " + formatValue(result));
+            traceMode("EVAL", "\t-(" + formatValue(operand) + ") = " + formatValue(result));
             return result;
         }
 
@@ -428,6 +428,7 @@ public class ParserML {
 
     // Built in Functions //
     private Object ParseFunction(String name) {
+        traceMode("PARSE", "Function (" + name + ")");
         Object first = ParseExpression();
         Object second = null; // second is not required, so it is null
         // Assigning the second variable if there is a comma to indicate there are multiple parameters for the function.
