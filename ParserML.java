@@ -52,11 +52,18 @@ public class ParserML {
     // Starts parsing the entire program.
     public void ParseProgram() {
         while (!CurrentToken().type.equals("EOF")) {
-            int oldPos = pos;
-            ParseStatement();
-            // Prevents an infinite parsing loop.
-            if (pos == oldPos) {
-                throw new RuntimeException("Parser error: Unable to process token " + CurrentToken().value);
+            int statementStart = pos;
+            try {
+                ParseStatement();
+                if (pos == statementStart) {
+                    throw new RuntimeException("Parser error: Unable to process token " + CurrentToken().value);
+                }
+            } catch (RuntimeException e) {
+                System.err.println(e.getMessage());
+                while (!CurrentToken().type.equals("EOF")
+                        && !MatchToken("SEMICOLON")) {
+                    pos++;
+                }
             }
         }
     }
@@ -390,6 +397,14 @@ public class ParserML {
 
     // Numbers, strings, variables, functions and parentheses.
     private Object ParsePrimary() {
+        if (MatchToken("TRUE")) {
+            return true;
+        }
+
+        if (MatchToken("FALSE")) {
+            return false;
+        }
+
         if (MatchToken("NUMBER")) {
             return Double.parseDouble(tokens.get(pos - 1).value);
         }

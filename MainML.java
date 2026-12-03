@@ -27,8 +27,7 @@ public class MainML{
                 allTokens.addAll(tokenize.tokenizer());
             } catch (RuntimeException e) {
                 System.err.println(e.getMessage());
-                readFile.close();
-                return;
+                continue;
             }
         }
         // Adding and end of file token to indicate to our parser that it has reached the end of the file.

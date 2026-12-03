@@ -16,6 +16,8 @@ public class DictionaryML{
         KEYWORDS.put("then", "THEN");
         KEYWORDS.put("else", "ELSE");
         KEYWORDS.put("display", "DISPLAY");
+        KEYWORDS.put("true", "TRUE");
+        KEYWORDS.put("false", "FALSE");
         
         // Initializing the operators that we will be looking for to evaluate MiniLang programs
         OPERATORS.put("+", "PLUS");
