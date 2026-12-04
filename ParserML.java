@@ -521,16 +521,19 @@ public class ParserML {
             System.out.println("[" + category + "] \t" + message);
     }
 
+    // Converting to number
     private double toNumber(Object value) {
         if (value instanceof Number) return ((Number) value).doubleValue();
         throw new RuntimeException("Error: Expected a numeric value.");
     }
 
+    // Converting to Boolean
     private boolean toBoolean(Object value) {
         if (value instanceof Boolean) return (Boolean) value;
         throw new RuntimeException("Error: Expected a boolean value.");
     }
 
+    // Equal to another value
     private boolean equalValues(Object a, Object b) {
         return a instanceof Number && b instanceof Number
             ? toNumber(a) == toNumber(b)
