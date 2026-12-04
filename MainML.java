@@ -22,7 +22,7 @@ public class MainML{
 
             // Putting the line through TokenizerML in order to store the tokens to allTokens for our parser
             TokenizerML tokenize = new TokenizerML(line);
-            // Catching any errors in the tokenizer
+            // Catching any errors in the tokenizer, but continuing to execute the program for multiple test cases.
             try{
                 allTokens.addAll(tokenize.tokenizer());
             } catch (RuntimeException e) {
@@ -43,7 +43,7 @@ public class MainML{
             }
         }
 
-        //calling parser
+        // Calling parser
         System.out.println("\nOutput:");
         ParserML parser = new ParserML(allTokens, traceEnabled);
         // Catching any errors within the parsing of the code and printing the given message

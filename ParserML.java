@@ -497,6 +497,7 @@ public class ParserML {
         return second;
     }
 
+    // Checks if a function doesn't need a second argument.
     private void requireNoSecondArgument(String name, Object second) {
         if (second != null) {
             throw new RuntimeException("Error: " + name + "() requires exactly one argument.");
